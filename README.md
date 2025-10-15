@@ -13,8 +13,9 @@ This is a small Laravel-based project that simulates a movie theater website wit
 
 ## ⚙️ Installation
 
-composer install
-npm install
-npm run dev
-php artisan serve
+composer install <br>
+npm install <br>
+npm run dev <br>
+php artisan serve <br>
 
+Then open your browser at http://127.0.0.1:8000
