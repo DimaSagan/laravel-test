@@ -1,0 +1,30 @@
+@use "../mixin" as *;
+@use "../variables" as *;
+@use "sass:math";
+
+.hero {
+    &__calendar {
+        background: rgba(242, 242, 245, 1);
+        display: flex;
+        margin: 0 toRem(-15);
+        padding: toRem(8) toRem(65);
+        gap: toRem(6);
+        @include adaptiveValue(padding-left, 65, 15, 0, $containerWidth, $tablet);
+        @include adaptiveValue(padding-right, 65, 15, 0, $containerWidth, $tablet);
+        @media (max-width: toEm($mobile)) {
+            flex-wrap: wrap;
+        }
+        a {
+            &::first-letter {
+                text-transform: uppercase;
+            }
+        }
+    }
+
+    &__movies {
+        background-color: white;
+        margin: 0 toRem(-15);
+        @include adaptiveValue(padding-left, 65, 15, 0, $containerWidth, $tablet);
+        @include adaptiveValue(padding-right, 65, 15, 0, $containerWidth, $tablet);
+    }
+}

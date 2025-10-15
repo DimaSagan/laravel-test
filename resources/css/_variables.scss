@@ -1,0 +1,36 @@
+//screen sizes
+// Min page width
+$minWidth: 320;
+// Screen width
+$maxWidth: 1920;
+// Container width
+$maxWidthContainer: 1240;
+// Container safe border
+$containerPadding: 30;
+// Ширина спрацьовування першого брейкпоінту
+$containerWidth: $maxWidthContainer + $containerPadding;
+
+// break points
+$bigScreen: 1920.98;
+$pc: 1023.98;
+$tablet: 990.98;
+$mobile: 767.98;
+$mobileSmall: 479.98;
+
+// colors
+
+$theme-default: (
+    bgColorPrimary: rgba(68, 119, 135, 1),
+    bgColorSecondary: rgba(18, 61, 75, 1),
+    bgColorTertiary: rgba(12, 53, 66, 1),
+    bgColorQuaternary: rgba(255, 255, 255, 1),
+    colorTextPrimary: black,
+    colorTextSecondary: white,
+    colorTextTertiary: rgba(160, 174, 183, 1),
+    buttonColor: rgba(233, 43, 67, 1),
+    buttonHover: rgb(148, 8, 27),
+    buttonActive: rgb(112, 0, 15),
+    iconColor: #a0aeb7,
+    iconHover: #90abbb,
+    iconActive: #71beea
+);

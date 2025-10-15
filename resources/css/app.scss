@@ -1,0 +1,117 @@
+@forward "mixin";
+@forward "variables";
+@forward "fonts";
+@forward "reset";
+@use "fonts" as *;
+@use "blocks-lib" as *;
+@use "mixin" as *;
+@use "variables" as *;
+@use "elements/header" as *;
+@use "elements/hero" as *;
+
+@use "elements/movieCard" as *;
+@use "elements/footer" as *;
+@import url("https://fonts.googleapis.com/css?family=Roboto:regular,500,600,700,800&display=swap");
+:root {
+    @include theme($theme-default);
+}
+// .dark-mode {
+//     @include theme($theme-dark);
+// }
+body {
+    background-color: var(--bgColorPrimary);
+    background-image: url(/public/img/background_poster.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+
+    position: relative;
+    color: var(--textColor);
+    font-family: "Roboto";
+    font-size: toRem(20);
+    &:has(.menu-open) {
+        overflow-y: hidden;
+    }
+}
+[class*="__container"] {
+    max-width: #{$containerWidth}px;
+    margin: 0 auto;
+    padding-left: toRem(15);
+    padding-right: toRem(15);
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+}
+.page {
+    flex-grow: 1;
+}
+
+.button {
+    padding: toRem(8) toRem(16);
+    border-radius: toRem(16);
+    background-color: var(--buttonColor);
+    font-weight: 500;
+    font-size: toRem(14);
+    color: var(--colorTextSecondary);
+    transition: background-color 0.3s ease-in-out;
+    cursor: pointer;
+    &::first-letter {
+        text-transform: uppercase;
+    }
+    &:hover {
+        background: var(--buttonHover);
+    }
+    &:active {
+        background: var(--buttonActive);
+    }
+    &--calendar {
+        border: 1px solid rgba(231, 231, 236, 1);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 1);
+        color: var(--colorTextPrimary);
+        &.active {
+            background-color: var(--buttonColor);
+            color: var(--colorTextSecondary);
+            border-color: var(--buttonColor);
+        }
+        &:hover {
+            background: var(--buttonHover);
+            color: var(--colorTextSecondary);
+        }
+        &:active {
+            background: var(--buttonActive);
+        }
+    }
+}
+
+.social-icon {
+    width: toRem(32);
+    height: toRem(32);
+    border-radius: 50%;
+    background-color: green;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--iconColor);
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    &:hover {
+        background: var(--iconHover);
+        scale: 1.1;
+    }
+    &:active {
+        background: var(--iconActive);
+        scale: 1.05;
+    }
+}
+
+.movies {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: toRem(10);
+}

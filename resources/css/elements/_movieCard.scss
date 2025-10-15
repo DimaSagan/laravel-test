@@ -1,0 +1,107 @@
+@use "../mixin" as *;
+@use "../variables" as *;
+@use "sass:math";
+
+.card {
+    // max-width: toRem(280);
+    background-color: #fff;
+    padding: toRem(5);
+    width: 100%;
+    // .card__img
+
+    &__img {
+        position: relative;
+        margin-bottom: toRem(10);
+        img {
+            width: 100%;
+            aspect-ratio: 270 / 390;
+        }
+    }
+
+    // .card__rating
+
+    &__rating {
+        position: absolute;
+        left: toRem(10);
+        bottom: toRem(10);
+        background-color: var(--bgColorSecondary);
+        padding: toRem(5);
+        color: var(--colorTextSecondary);
+    }
+
+    // .card__header
+
+    &__header {
+        margin-bottom: toRem(10);
+        h2 {
+            margin-bottom: toRem(8);
+            font-size: toRem(24);
+        }
+    }
+
+    // .card__genre
+
+    &__genre {
+        display: flex;
+        gap: toRem(7);
+        flex-wrap: wrap;
+    }
+    &__genre-item {
+        background-color: rgba(242, 242, 245, 1);
+        color: rgba(114, 114, 118, 1);
+        padding: toRem(4);
+        border-radius: toRem(4);
+        font-size: toRem(12);
+    }
+
+    // .card__sessions
+
+    &__sessions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: toRem(10);
+        row-gap: toRem(20);
+    }
+}
+
+.session-item {
+    cursor: pointer;
+    &:hover {
+        scale: 1.1;
+    }
+    // .session-item__header
+
+    &__header {
+        border: toRem(2) solid var(--buttonColor);
+        border-radius: toRem(3);
+        margin-bottom: toRem(5);
+    }
+
+    // .session-item__header-top
+
+    &__header-top {
+        font-size: toRem(15);
+        padding: toRem(7) toRem(13);
+        color: var(--colorTextSecondary);
+        font-weight: 500;
+        background-color: var(--buttonColor);
+        text-align: center;
+    }
+
+    // .session-item__header-bottom
+
+    &__header-bottom {
+        display: flex;
+        font-size: toRem(11);
+        color: rgba(76, 76, 79, 1);
+        justify-content: space-around;
+        padding: toRem(5);
+    }
+
+    // .session-item__footer
+
+    &__footer {
+        font-size: toRem(10);
+        text-align: center;
+    }
+}
